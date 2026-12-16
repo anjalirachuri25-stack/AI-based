@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}FraudShield AI - Intelligent Fraud Detection{% endblock %}
+{% block public_content %}
+<header class="landing-nav">
+  <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">F</span><span>FraudShield<span>AI</span></span></a>
+  <div><a href="{{ url_for('about') }}">About</a><a class="btn ghost" href="{{ url_for('login') }}">Sign in</a><a class="btn primary" href="{{ url_for('register') }}">Get started</a></div>
+</header>
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">AI-powered transaction security</div>
+    <h1>Detect fraud before<br><span>it becomes a loss.</span></h1>
+    <p>Analyze financial transactions in real time with an intelligent Random Forest model trained on real fraud data.</p>
+    <div class="hero-actions"><a class="btn primary large" href="{{ url_for('register') }}">Start monitoring</a><a class="btn outline large" href="{{ url_for('about') }}">View how it works</a></div>
+  </div>
+  <div class="hero-visual">
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <div class="scan-card">
+      <div class="card-head"><span>Transaction scan</span><b>Complete</b></div>
+      <div class="risk-ring"><strong>12</strong><small>risk score</small></div>
+      <div class="scan-row"><span>Status</span><strong class="safe">Low risk</strong></div>
+      <div class="scan-row"><span>Indicators</span><strong>0 detected</strong></div>
+    </div>
+  </div>
+</section>
+<section class="feature-strip">
+  <div><b>Real-time</b><span>Instant prediction</span></div>
+  <div><b>Explainable</b><span>Clear risk indicators</span></div>
+  <div><b>Protected</b><span>Secure account access</span></div>
+</section>
+{% endblock %}

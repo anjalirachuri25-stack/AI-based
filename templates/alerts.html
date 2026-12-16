@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Fraud Alerts - FraudShield AI{% endblock %}
+{% block page_title %}Fraud Alerts{% endblock %}
+{% block content %}
+<div class="alert-list">
+{% for alert in alerts %}
+  <article class="panel alert-card"><div class="alert-severity {{ alert.severity|lower }}"><span>⚠</span></div><div><div class="alert-meta"><span>{{ alert.severity }} Severity</span><time>{{ alert.created_at.strftime("%b %d, %Y at %H:%M") }}</time></div><h3>{{ alert.message }}</h3><p>Transaction {{ alert.transaction_db_id }}</p></div><span class="badge danger">{{ alert.status }}</span></article>
+{% else %}<section class="panel empty-state"><div>✓</div><h3>No fraud alerts</h3><p>Suspicious transactions will appear here.</p></section>{% endfor %}
+</div>
+{% endblock %}

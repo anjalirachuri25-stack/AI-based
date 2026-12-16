@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Analyze Transaction - FraudShield AI{% endblock %}
+{% block page_title %}Transaction Analysis{% endblock %}
+{% block content %}
+<div class="form-layout">
+  <section class="panel transaction-form"><div class="panel-head"><div><h3>Transaction Details</h3><p>Enter payment information for AI analysis</p></div></div>
+    <form id="analysisForm">
+      <div class="form-grid">
+        <label>Transaction ID<input name="transaction_id" required placeholder="TXN-2026-001"></label>
+        <label>Transaction amount ($)<input name="amount" type="number" min="0.01" step="0.01" required placeholder="0.00"></label>
+        <label>Transaction type<select name="transaction_type" required><option value="">Select type</option><option>Purchase</option><option>Online</option><option>International</option><option>Withdrawal</option><option>Transfer</option></select></label>
+        <label>Transaction location<input name="location" required placeholder="City, Country"></label>
+        <label>Transaction time<input name="transaction_time" type="datetime-local" required></label>
+        <label>Anonymized account ID<input name="account_identifier" required placeholder="ACC-••••1234"></label>
+        <label class="span-two">Device information<input name="device_info" required placeholder="Device or browser information"></label>
+      </div>
+      <div id="analysisError" class="alert error hidden"></div>
+      <button class="btn primary analyze-button" type="submit"><span>◎</span> Analyze Transaction</button>
+    </form>
+  </section>
+  <aside class="panel analysis-info"><h3>What we analyze</h3><div class="info-item"><b>01</b><div><strong>Amount patterns</strong><p>Identifies unusually high or low values.</p></div></div><div class="info-item"><b>02</b><div><strong>Timing signals</strong><p>Flags transactions outside typical windows.</p></div></div><div class="info-item"><b>03</b><div><strong>Model probability</strong><p>Uses calibrated Random Forest output.</p></div></div></aside>
+</div>
+<div id="analysisLoading" class="loading-overlay hidden"><div class="spinner"></div><strong>Analyzing transaction...</strong></div>
+{% endblock %}

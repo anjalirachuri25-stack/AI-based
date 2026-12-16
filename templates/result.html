@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Analysis Result - FraudShield AI{% endblock %}
+{% block page_title %}Detection Result{% endblock %}
+{% block content %}
+<div class="result-layout">
+  <section class="panel result-card {{ 'fraud' if tx.prediction == 'Fraud' else 'genuine' }}">
+    <div class="result-icon">{{ '!' if tx.prediction == 'Fraud' else '✓' }}</div>
+    <span class="result-status">{{ tx.prediction }}</span><h2>{{ 'Potential Fraud Detected' if tx.prediction == 'Fraud' else 'Transaction Appears Genuine' }}</h2>
+    <p>{{ tx.explanation }}</p>
+    <div class="risk-meter"><div><span>Fraud risk score</span><strong>{{ "%.1f"|format(tx.risk_score) }}%</strong></div><div class="meter"><i style="width: {{ tx.risk_score }}%"></i></div></div>
+  </section>
+  <section class="panel result-details"><div class="panel-head"><div><h3>Transaction Details</h3><p>{{ tx.transaction_id }}</p></div></div>
+    <dl><div><dt>Amount</dt><dd>${{ "%.2f"|format(tx.amount) }}</dd></div><div><dt>Type</dt><dd>{{ tx.transaction_type }}</dd></div><div><dt>Location</dt><dd>{{ tx.location }}</dd></div><div><dt>Time</dt><dd>{{ tx.transaction_time.strftime("%Y-%m-%d %H:%M") }}</dd></div><div><dt>Account</dt><dd>{{ tx.account_identifier }}</dd></div><div><dt>Device</dt><dd>{{ tx.device_info }}</dd></div></dl>
+    {% if tx.prediction == 'Fraud' %}<div class="recommendation"><b>Recommended action</b><p>Verify the account holder and payment authorization before approving.</p></div>{% endif %}
+  </section>
+</div>
+<div class="result-actions"><a class="btn outline" href="{{ url_for('history') }}">View History</a><a class="btn primary" href="{{ url_for('analyze') }}">Analyze Another</a></div>
+{% endblock %}

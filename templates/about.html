@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}About Project - FraudShield AI{% endblock %}
+{% block page_title %}About Project{% endblock %}
+{% block content %}
+<section class="about-hero panel"><div class="eyebrow">FraudShield AI</div><h2>Intelligent transaction monitoring powered by real machine learning.</h2><p>This system uses a Random Forest classifier trained on the public credit card fraud dataset to estimate fraud probability.</p></section>
+{% if metrics %}
+<section class="metrics-grid">
+  <article class="panel metric"><span>Accuracy</span><strong>{{ "%.2f"|format(metrics.accuracy * 100) }}%</strong></article>
+  <article class="panel metric"><span>Precision</span><strong>{{ "%.2f"|format(metrics.precision * 100) }}%</strong></article>
+  <article class="panel metric"><span>Recall</span><strong>{{ "%.2f"|format(metrics.recall * 100) }}%</strong></article>
+  <article class="panel metric"><span>F1-score</span><strong>{{ "%.2f"|format(metrics.f1_score * 100) }}%</strong></article>
+  <article class="panel metric"><span>ROC-AUC</span><strong>{{ "%.4f"|format(metrics.roc_auc) }}</strong></article>
+</section>
+<section class="panel confusion"><h3>Confusion Matrix</h3><div class="matrix"><div></div><b>Predicted Genuine</b><b>Predicted Fraud</b><b>Actual Genuine</b><span>{{ metrics.confusion_matrix[0][0] }}</span><span>{{ metrics.confusion_matrix[0][1] }}</span><b>Actual Fraud</b><span>{{ metrics.confusion_matrix[1][0] }}</span><span>{{ metrics.confusion_matrix[1][1] }}</span></div></section>
+{% else %}
+<section class="panel setup-notice"><h3>Model not trained yet</h3><p>Download <code>creditcard.csv</code>, then run <code>python train_model.py</code>.</p></section>
+{% endif %}
+<section class="tech-grid"><article class="panel"><h3>Technology</h3><p>Flask, Python, scikit-learn, SQLAlchemy, Pandas, NumPy and Chart.js.</p></article><article class="panel"><h3>Responsible Use</h3><p>Predictions support—not replace—human review and additional verification.</p></article></section>
+{% endblock %}

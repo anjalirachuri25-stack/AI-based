@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Transaction History - FraudShield AI{% endblock %}
+{% block page_title %}Transaction History{% endblock %}
+{% block content %}
+<section class="panel"><div class="history-toolbar"><form method="get"><input name="search" value="{{ request.args.get('search', '') }}" placeholder="Search transaction or location"><select name="prediction"><option value="">All results</option><option {% if request.args.get('prediction')=='Genuine' %}selected{% endif %}>Genuine</option><option {% if request.args.get('prediction')=='Fraud' %}selected{% endif %}>Fraud</option></select><button class="btn outline" type="submit">Filter</button></form><a class="btn primary" href="{{ url_for('export_report') }}">Export CSV</a></div>
+  <div class="table-wrap"><table><thead><tr><th>Transaction ID</th><th>Amount</th><th>Location</th><th>Date</th><th>Prediction</th><th>Risk Score</th><th></th></tr></thead><tbody>
+  {% for tx in transactions %}<tr><td><strong>{{ tx.transaction_id }}</strong></td><td>${{ "%.2f"|format(tx.amount) }}</td><td>{{ tx.location }}</td><td>{{ tx.created_at.strftime("%b %d, %Y %H:%M") }}</td><td><span class="badge {{ 'danger' if tx.prediction == 'Fraud' else 'safe' }}">{{ tx.prediction }}</span></td><td><div class="score-cell"><span>{{ "%.1f"|format(tx.risk_score) }}%</span><i class="{{ 'red' if tx.prediction == 'Fraud' else 'green' }}" style="width: {{ tx.risk_score }}%"></i></div></td><td><a class="detail-link" href="{{ url_for('result', transaction_db_id=tx.id) }}">View</a></td></tr>
+  {% else %}<tr><td colspan="7" class="empty">No transactions match this view.</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% endblock %}

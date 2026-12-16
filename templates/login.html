@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Sign in - FraudShield AI{% endblock %}
+{% block public_content %}
+<div class="auth-layout">
+  <section class="auth-brand"><a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">F</span><span>FraudShield<span>AI</span></span></a><h2>Secure every<br>transaction.</h2><p>Sign in to monitor, analyze and investigate suspicious activity.</p></section>
+  <section class="auth-card">
+    <div class="auth-form"><h1>Welcome back</h1><p>Sign in to your security dashboard.</p>
+      {% if error %}<div class="alert error">{{ error }}</div>{% endif %}
+      <form method="post">
+        <label>Email address<input type="email" name="email" required placeholder="you@company.com"></label>
+        <label>Password<input type="password" name="password" required placeholder="Enter your password"></label>
+        <button class="btn primary full" type="submit">Sign in</button>
+      </form>
+      <p class="auth-switch">New to FraudShield? <a href="{{ url_for('register') }}">Create an account</a></p>
+    </div>
+  </section>
+</div>
+{% endblock %}

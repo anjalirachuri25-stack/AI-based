@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - FraudShield AI{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+<div class="stats-grid">
+  <article class="stat-card"><div class="stat-icon blue">▣</div><div><span>Total Transactions</span><strong>{{ total }}</strong><small>All analyzed activity</small></div></article>
+  <article class="stat-card"><div class="stat-icon green">✓</div><div><span>Genuine Transactions</span><strong>{{ genuine }}</strong><small>Verified legitimate</small></div></article>
+  <article class="stat-card"><div class="stat-icon red">⚠</div><div><span>Fraudulent Transactions</span><strong>{{ fraud }}</strong><small>Flagged for review</small></div></article>
+  <article class="stat-card"><div class="stat-icon purple">%</div><div><span>Fraud Detection</span><strong>{{ fraud_percent }}%</strong><small>Of analyzed transactions</small></div></article>
+</div>
+<div class="dashboard-grid">
+  <section class="panel chart-panel"><div class="panel-head"><div><h3>Fraud Statistics</h3><p>Last 7 days</p></div></div><canvas id="fraudChart"></canvas></section>
+  <section class="panel model-status"><div class="panel-head"><div><h3>Model Status</h3><p>Random Forest classifier</p></div><span class="live">{{ 'LIVE' if model_ready else 'SETUP' }}</span></div>
+    <div class="model-ring {{ 'ready' if model_ready else 'setup' }}"><div><strong>{{ 'Ready' if model_ready else 'Missing' }}</strong><span>Model</span></div></div>
+  </section>
+</div>
+<section class="panel recent-panel"><div class="panel-head"><div><h3>Recent Transactions</h3><p>Latest activity</p></div><a href="{{ url_for('history') }}">View all</a></div>
+  <div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Amount</th><th>Location</th><th>Time</th><th>Result</th><th>Risk</th></tr></thead><tbody>
+  {% for tx in recent %}<tr><td><strong>{{ tx.transaction_id }}</strong></td><td>${{ "%.2f"|format(tx.amount) }}</td><td>{{ tx.location }}</td><td>{{ tx.created_at.strftime("%b %d, %H:%M") }}</td><td><span class="badge {{ 'danger' if tx.prediction == 'Fraud' else 'safe' }}">{{ tx.prediction }}</span></td><td>{{ "%.1f"|format(tx.risk_score) }}%</td></tr>
+  {% else %}<tr><td colspan="6" class="empty">No analyzed transactions yet.</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+<script>
+window.dashboardData = { labels: {{ labels|tojson }}, genuine: {{ genuine_counts|tojson }}, fraud: {{ fraud_counts|tojson }} };
+</script>
+{% endblock %}

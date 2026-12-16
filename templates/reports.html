@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Reports - FraudShield AI{% endblock %}
+{% block page_title %}Reports & Analytics{% endblock %}
+{% block content %}
+<div class="reports-head"><div><h3>Fraud Activity Trends</h3><p>Daily analysis volume over the last 30 days</p></div><a class="btn outline" href="{{ url_for('export_report') }}">↓ Export CSV</a></div>
+<section class="panel chart-panel large"><canvas id="trendChart"></canvas></section>
+<script>
+window.reportData = { labels: {{ labels|tojson }}, total: {{ counts|tojson }}, fraud: {{ fraud_counts|tojson }} };
+</script>
+{% endblock %}
